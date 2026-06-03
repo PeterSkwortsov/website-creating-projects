@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Кванториум | Проект</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f0f4fa;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .progress-bar {
+            background: white;
+            border-radius: 30px;
+            padding: 12px 20px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .progress-track {
+            flex: 1;
+            height: 8px;
+            background: #e0e5ec;
+            border-radius: 10px;
+            overflow: hidden;
+            max-width: 300px;
+        }
+
+        .progress-fill {
+            width: 0%;
+            height: 100%;
+            background: #00A9A5;
+            border-radius: 10px;
+            transition: width 0.3s;
+        }
+
+        .progress-text {
+            font-size: 14px;
+            color: #2c6e6b;
+            font-weight: bold;
+        }
+
+        .toolbar {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        button {
+            background: #1F5068;
+            border: none;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        button:hover {
+            background: #0A384B;
+        }
+
+        .btn-green {
+            background: #00A9A5;
+        }
+
+        .btn-green:hover {
+            background: #00767A;
+        }
+
+        .btn-red {
+            background: #6c757d;
+        }
+
+        .btn-red:hover {
+            background: #545b62;
+        }
+
+        .slide {
+            background: white;
+            border-radius: 20px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        h2 {
+            font-size: 20px;
+            color: #0B2B3B;
+            border-left: 4px solid #00A9A5;
+            padding-left: 12px;
+            margin-bottom: 16px;
+        }
+
+        h3 {
+            font-size: 16px;
+            color: #1F5068;
+            margin: 12px 0 8px 0;
+        }
+
+        label {
+            font-weight: bold;
+            color: #11555C;
+            display: block;
+            margin-bottom: 6px;
+            font-size: 13px;
+        }
+
+        textarea {
+            width: 100%;
+            padding: 10px;
+            border-radius: 12px;
+            border: 1px solid #cbd5e1;
+            font-family: Arial, sans-serif;
+            font-size: 14px;
+            resize: vertical;
+            margin-bottom: 12px;
+        }
+
+        textarea:focus {
+            outline: none;
+            border-color: #00A9A5;
+        }
+
+        .badge {
+            background: #EFF5F9;
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 30px;
+            font-size: 12px;
+            color: #00767A;
+            margin-bottom: 12px;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .card-mini {
+            background: #F9FCFE;
+            border-radius: 16px;
+            padding: 12px;
+            border: 1px solid #E2EDF2;
+        }
+
+        .vba-box {
+            background: #1e2a3a;
+            border-radius: 16px;
+            padding: 20px;
+            margin-top: 20px;
+        }
+
+        .vba-box h3 {
+            color: #FFD966;
+            margin-bottom: 12px;
+        }
+
+        .vba-code {
+            background: #0d1b2a;
+            color: #e0e0e0;
+            font-family: 'Courier New', monospace;
+            font-size: 11px;
+            padding: 16px;
+            border-radius: 12px;
+            overflow-x: auto;
+            white-space: pre-wrap;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .note {
+            font-size: 12px;
+            color: #aaa;
+            margin-top: 10px;
+        }
+
+        .save-note {
+            font-size: 11px;
+            color: #2c6e6b;
+            margin-left: auto;
+        }
+
+        @media (max-width: 600px) {
+            .grid-2 {
+                grid-template-columns: 1fr;
+            }
+
+            .slide {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="progress-bar">
+            <span>📋 Заполнение проекта</span>
+            <div class="progress-track">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <div class="progress-text" id="progressText">0%</div>
+            <div class="save-note">💾 Автосохранение</div>
+        </div>
+
+        <div class="toolbar">
+            <button id="exportWordBtn">📄 Сохранить в Word</button>
+            <button id="exportPdfBtn">📑 Сохранить в PDF</button>
+            <button id="genVbaBtn" class="btn-green">⚡ Код для PowerPoint</button>
+            <button id="resetBtn" class="btn-red">🗑️ Сбросить всё</button>
+        </div>
+
+        <div id="slides">
+            <div class="slide">
+                <div class="badge">Детский технопарк «КВАНТОРИУМ»</div>
+                <h2 style="font-size:24px;">«Проект под ключ»</h2>
+                <label>📌 Модуль / этап:</label>
+                <textarea id="module" rows="2" placeholder="Концепция / Промежутка / Открытая защита"></textarea>
+                <label>👥 Автор(ы):</label>
+                <textarea id="authors" rows="2" placeholder="ФИО авторов"></textarea>
+                <label>🧑‍🏫 Наставник:</label>
+                <textarea id="tutor" rows="2" placeholder="ФИО наставника"></textarea>
+                <label>📍 Город, год:</label>
+                <textarea id="city" rows="2" placeholder="г. Москва, 2025"></textarea>
+            </div>
+
+            <div class="slide">
+                <h2>📊 Актуальность проекта</h2>
+                <label>Ваше обоснование актуальности (проблема, статистика):</label>
+                <textarea id="actuality" rows="5"
+                    placeholder="По данным опроса, 53% жителей сталкиваются с проблемой..."></textarea>
+            </div>
+
+            <div class="slide">
+                <h2>🎯 Проблема → Цель → Задачи</h2>
+                <div class="grid-2">
+                    <div class="card-mini">
+                        <h3>Проблема</h3><textarea id="problem" rows="3"
+                            placeholder="Отсутствие недорогой и технологичной лавочки..."></textarea>
+                    </div>
+                    <div class="card-mini">
+                        <h3>Цель (существительное)</h3><textarea id="goal" rows="3"
+                            placeholder="Создание прототипа лавочки с механизмом..."></textarea>
+                    </div>
+                </div>
+                <h3>📌 Задачи (через глагол)</h3>
+                <textarea id="tasks" rows="5"
+                    placeholder="1. Создать 3D-макет...&#10;2. Подготовить ресурсы...&#10;3. Собрать прототип..."></textarea>
+            </div>
+
+            <div class="slide">
+                <h2>📄 Краткое описание проекта</h2>
+                <textarea id="shortDesc" rows="4" placeholder="Мы разрабатываем 'вечно сухую' лавочку..."></textarea>
+            </div>
+
+            <div class="slide">
+                <h2>📅 Этапы выполнения проекта</h2>
+                <label>План реализации (этап, сроки, результат):</label>
+                <textarea id="timeline" rows="6"
+                    placeholder="1. Разработка концепции — ноябрь 2024&#10;2. Создание 3D-модели — январь 2025"></textarea>
+            </div>
+
+            <div class="slide">
+                <h2>🔍 Подготовительный этап</h2>
+                <textarea id="prepSteps" rows="4" placeholder="• Определение темы&#10;• Поиск аналогов"></textarea>
+                <label>Вывод по этапу:</label>
+                <textarea id="prepConclusion" rows="2" placeholder="Концепция сформирована"></textarea>
+            </div>
+
+            <div class="slide">
+                <h2>🛠️ Практический этап</h2>
+                <textarea id="practicalSteps" rows="4"
+                    placeholder="• Создание прототипа&#10;• Сборка модели"></textarea>
+                <label>Вывод по этапу:</label>
+                <textarea id="practicalConclusion" rows="2" placeholder="Прототип создан"></textarea>
+            </div>
+
+            <div class="slide">
+                <h2>📊 Аналитический этап</h2>
+                <textarea id="analyticsSteps" rows="4"
+                    placeholder="• Тестирование&#10;• Анализ эффективности"></textarea>
+                <label>Вывод по этапу:</label>
+                <textarea id="analyticsConclusion" rows="2" placeholder="Эффективность 87%"></textarea>
+            </div>
+
+            <div class="slide">
+                <h2>🔚 Заключение</h2>
+                <textarea id="conclusion" rows="5" placeholder="✓ Цель достигнута&#10;✓ Задачи выполнены"></textarea>
+            </div>
+
+            <div class="slide">
+                <h2>🚀 Предполагаемые результаты</h2>
+                <textarea id="results" rows="4" placeholder="• Готовый прототип&#10;• Участие в конкурсах"></textarea>
+            </div>
+
+            <div class="slide">
+                <div class="badge">КВАНТОРИУМ</div>
+                <label>🏷️ Хэштег:</label>
+                <textarea id="hashtag" rows="1" placeholder="#ОТКРЫВАЙСЯ_И_ОТКРЫВАЙ"></textarea>
+                <label>💬 Цитата:</label>
+                <textarea id="quote" rows="2" placeholder="«Секрет успеха в том, чтобы начать» – Марк Твен"></textarea>
+                <p style="margin-top:12px; text-align:center;">Открытый проектный АКАТОН</p>
+            </div>
+        </div>
+        <div id="vbaOutput"></div>
+    </div>
+
+    <script>
+        (function () {
+            function getAllFields() { return document.querySelectorAll('#slides textarea'); }
+            function updateProgress() {
+                let all = getAllFields(), total = all.length, filled = 0;
+                for (let i = 0; i < all.length; i++) if (all[i].value.trim().length > 0) filled++;
+                let percent = total === 0 ? 0 : Math.floor((filled / total) * 100);
+                let fill = document.getElementById('progressFill'), text = document.getElementById('progressText');
+                if (fill) fill.style.width = percent + '%';
+                if (text) text.innerText = percent + '%';
+                let data = {};
+                for (let i = 0; i < all.length; i++) data[all[i].id] = all[i].value;
+                localStorage.setItem('projectFullData', JSON.stringify(data));
+            }
+            function loadData() {
+                let saved = localStorage.getItem('projectFullData');
+                if (!saved) return;
+                try {
+                    let data = JSON.parse(saved);
+                    for (let id in data) { let el = document.getElementById(id); if (el) el.value = data[id]; }
+                } catch (e) { }
+                updateProgress();
+            }
+            function bindEvents() {
+                let all = getAllFields();
+                for (let i = 0; i < all.length; i++) { all[i].addEventListener('input', updateProgress); all[i].addEventListener('change', updateProgress); }
+            }
+            function resetAll() { if (confirm('Удалить все данные?')) { localStorage.removeItem('projectFullData'); location.reload(); } }
+            function exportWord() {
+                let content = document.getElementById('slides').cloneNode(true);
+                let html = '<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Проект</title><style>body{font-family:Arial;padding:20px;}.slide{border:1px solid #ccc;padding:20px;margin-bottom:20px;border-radius:16px;}textarea{width:100%;}.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:16px;}</style></head><body>' + content.innerHTML + '</body></html>';
+                let blob = new Blob([html], { type: 'application/msword' });
+                let link = document.createElement('a');
+                link.href = URL.createObjectURL(blob);
+                link.download = 'kvantorium_project.doc';
+                link.click();
+                URL.revokeObjectURL(link.href);
+            }
+            function exportPdf() {
+                let style = document.createElement('style');
+                style.innerHTML = '@media print { .toolbar, .progress-bar, #vbaOutput, button { display: none; } .slide { break-inside: avoid; } }';
+                document.head.appendChild(style);
+                window.print();
+                setTimeout(function () { style.remove(); }, 500);
+            }
+            function escapeVBA(str) { if (!str) return ''; return str.replace(/"/g, '""'); }
+            function generateVBA() {
+                let module = document.getElementById('module')?.value || '', authors = document.getElementById('authors')?.value || '', tutor = document.getElementById('tutor')?.value || '', city = document.getElementById('city')?.value || '';
+                let actuality = document.getElementById('actuality')?.value || '', problem = document.getElementById('problem')?.value || '', goal = document.getElementById('goal')?.value || '', tasks = document.getElementById('tasks')?.value || '';
+                let shortDesc = document.getElementById('shortDesc')?.value || '', timeline = document.getElementById('timeline')?.value || '';
+                let prepSteps = document.getElementById('prepSteps')?.value || '', prepConclusion = document.getElementById('prepConclusion')?.value || '';
+                let practicalSteps = document.getElementById('practicalSteps')?.value || '', practicalConclusion = document.getElementById('practicalConclusion')?.value || '';
+                let analyticsSteps = document.getElementById('analyticsSteps')?.value || '', analyticsConclusion = document.getElementById('analyticsConclusion')?.value || '';
+                let conclusion = document.getElementById('conclusion')?.value || '', results = document.getElementById('results')?.value || '', hashtag = document.getElementById('hashtag')?.value || '', quote = document.getElementById('quote')?.value || '';
+                return 'Sub CreatePresentation()\n    Dim pptApp As Object, pptPres As Object, pptSlide As Object, i As Integer\n    On Error Resume Next\n    Set pptApp = GetObject(, "PowerPoint.Application")\n    If pptApp Is Nothing Then Set pptApp = CreateObject("PowerPoint.Application")\n    On Error GoTo 0\n    pptApp.Visible = True\n    Set pptPres = pptApp.Presentations.Add\n    i = 1\n    Set pptSlide = pptPres.Slides.Add(i, 1)\n    pptSlide.Shapes(1).TextFrame.TextRange.Text = "«ПОД КЛЮЧ»"\n    pptSlide.Shapes(2).TextFrame.TextRange.Text = "Модуль: ' + escapeVBA(module) + '\nАвторы: ' + escapeVBA(authors) + '\nНаставник: ' + escapeVBA(tutor) + '\n' + escapeVBA(city) + '"\n    i = i + 1\n    Set pptSlide = pptPres.Slides.Add(i, 2)\n    pptSlide.Shapes(1).TextFrame.TextRange.Text = "Актуальность"\n    pptSlide.Shapes(2).TextFrame.TextRange.Text = "' + escapeVBA(actuality) + '"\n    i = i + 1\n    Set pptSlide = pptPres.Slides.Add(i, 2)\n    pptSlide.Shapes(1).TextFrame.TextRange.Text = "Проблема → Цель → Задачи"\n    pptSlide.Shapes(2).TextFrame.TextRange.Text = "ПРОБЛЕМА:\n' + escapeVBA(problem) + '\n\nЦЕЛЬ:\n' + escapeVBA(goal) + '\n\nЗАДАЧИ:\n' + escapeVBA(tasks) + '"\n    i = i + 1\n    Set pptSlide = pptPres.Slides.Add(i, 2)\n    pptSlide.Shapes(1).TextFrame.TextRange.Text = "Краткое описание"\n    pptSlide.Shapes(2).TextFrame.TextRange.Text = "' + escapeVBA(shortDesc) + '"\n    i = i + 1\n    Set pptSlide = pptPres.Slides.Add(i, 2)\n    pptSlide.Shapes(1).TextFrame.TextRange.Text = "Этапы проекта"\n    pptSlide.Shapes(2).TextFrame.TextRange.Text = "' + escapeVBA(timeline) + '"\n    i = i + 1\n    Set pptSlide = pptPres.Slides.Add(i, 2)\n    pptSlide.Shapes(1).TextFrame.TextRange.Text = "Подготовительный этап"\n    pptSlide.Shapes(2).TextFrame.TextRange.Text = "' + escapeVBA(prepSteps) + '\nВЫВОД: ' + escapeVBA(prepConclusion) + '"\n    i = i + 1\n    Set pptSlide = pptPres.Slides.Add(i, 2)\n    pptSlide.Shapes(1).TextFrame.TextRange.Text = "Практический этап"\n    pptSlide.Shapes(2).TextFrame.TextRange.Text = "' + escapeVBA(practicalSteps) + '\nВЫВОД: ' + escapeVBA(practicalConclusion) + '"\n    i = i + 1\n    Set pptSlide = pptPres.Slides.Add(i, 2)\n    pptSlide.Shapes(1).TextFrame.TextRange.Text = "Аналитический этап"\n    pptSlide.Shapes(2).TextFrame.TextRange.Text = "' + escapeVBA(analyticsSteps) + '\nВЫВОД: ' + escapeVBA(analyticsConclusion) + '"\n    i = i + 1\n    Set pptSlide = pptPres.Slides.Add(i, 2)\n    pptSlide.Shapes(1).TextFrame.TextRange.Text = "Заключение"\n    pptSlide.Shapes(2).TextFrame.TextRange.Text = "' + escapeVBA(conclusion) + '"\n    i = i + 1\n    Set pptSlide = pptPres.Slides.Add(i, 2)\n    pptSlide.Shapes(1).TextFrame.TextRange.Text = "Результаты"\n    pptSlide.Shapes(2).TextFrame.TextRange.Text = "' + escapeVBA(results) + '"\n    i = i + 1\n    Set pptSlide = pptPres.Slides.Add(i, 2)\n    pptSlide.Shapes(1).TextFrame.TextRange.Text = "КВАНТОРИУМ"\n    pptSlide.Shapes(2).TextFrame.TextRange.Text = "' + escapeVBA(hashtag) + '\n' + escapeVBA(quote) + '\nОткрытый проектный АКАТОН"\n    MsgBox "Создано слайдов: " & i, vbInformation, "Готово!"\nEnd Sub';
+            }
+            function showVBA() {
+                let code = generateVBA();
+                let output = document.getElementById('vbaOutput');
+                output.innerHTML = '<div class="vba-box"><h3>📋 Код для PowerPoint</h3><div class="vba-code">' + code.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/\n/g, '<br>') + '</div><button id="copyVbaBtn" style="margin-top:12px; background:#00A9A5; cursor:pointer;">📋 Скопировать</button><div class="note">📌 PowerPoint → Alt+F11 → Вставка → Модуль → вставьте код → F5</div></div>';
+                let copyBtn = document.getElementById('copyVbaBtn');
+                if (copyBtn) copyBtn.onclick = function () { navigator.clipboard.writeText(code).then(() => alert('Код скопирован!')); };
+            }
+            window.addEventListener('DOMContentLoaded', function () {
+                loadData(); bindEvents(); updateProgress();
+                document.getElementById('exportWordBtn').onclick = exportWord;
+                document.getElementById('exportPdfBtn').onclick = exportPdf;
+                document.getElementById('genVbaBtn').onclick = showVBA;
+                document.getElementById('resetBtn').onclick = resetAll;
+            });
+        })();
+    </script>
+</body>
+
+</html>
