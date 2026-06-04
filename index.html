@@ -3,7 +3,8 @@
 
 <head>
     <meta charset="UTF-8">
-    <title>Кванториум | Проект</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>Кванториум | Проектная презентация (мобильная версия)</title>
     <style>
         * {
             margin: 0;
@@ -12,25 +13,29 @@
         }
 
         body {
-            font-family: Arial, sans-serif;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
             background: #f0f4fa;
-            padding: 20px;
+            padding: 12px;
+            padding-bottom: 40px;
         }
 
         .container {
-            max-width: 1000px;
+            max-width: 100%;
             margin: 0 auto;
         }
 
+        /* Прогресс-бар — мобильный */
         .progress-bar {
             background: white;
-            border-radius: 30px;
-            padding: 12px 20px;
-            margin-bottom: 20px;
+            border-radius: 40px;
+            padding: 10px 16px;
+            margin-bottom: 16px;
             display: flex;
             align-items: center;
-            gap: 15px;
+            justify-content: space-between;
+            gap: 10px;
             flex-wrap: wrap;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
         }
 
         .progress-track {
@@ -39,7 +44,7 @@
             background: #e0e5ec;
             border-radius: 10px;
             overflow: hidden;
-            max-width: 300px;
+            min-width: 120px;
         }
 
         .progress-fill {
@@ -47,34 +52,49 @@
             height: 100%;
             background: #00A9A5;
             border-radius: 10px;
-            transition: width 0.3s;
+            transition: width 0.2s ease;
         }
 
         .progress-text {
-            font-size: 14px;
+            font-size: 13px;
             color: #2c6e6b;
-            font-weight: bold;
+            font-weight: 600;
+            white-space: nowrap;
         }
 
+        .save-note {
+            font-size: 10px;
+            color: #2c6e6b;
+            margin-left: auto;
+        }
+
+        /* Кнопки — адаптивные, удобные для пальцев */
         .toolbar {
             display: flex;
             gap: 10px;
             margin-bottom: 20px;
             flex-wrap: wrap;
+            justify-content: center;
         }
 
         button {
             background: #1F5068;
             border: none;
             color: white;
-            padding: 8px 16px;
-            border-radius: 30px;
+            padding: 10px 18px;
+            border-radius: 40px;
             cursor: pointer;
             font-size: 14px;
-            font-weight: bold;
+            font-weight: 600;
+            font-family: inherit;
+            flex: 1 0 auto;
+            min-width: 100px;
+            transition: 0.2s;
+            -webkit-tap-highlight-color: transparent;
         }
 
-        button:hover {
+        button:active {
+            transform: scale(0.97);
             background: #0A384B;
         }
 
@@ -82,7 +102,7 @@
             background: #00A9A5;
         }
 
-        .btn-green:hover {
+        .btn-green:active {
             background: #00767A;
         }
 
@@ -90,34 +110,38 @@
             background: #6c757d;
         }
 
-        .btn-red:hover {
+        .btn-red:active {
             background: #545b62;
         }
 
+        /* Слайды — карточки, адаптивный отступ */
         .slide {
             background: white;
-            border-radius: 20px;
-            padding: 20px;
-            margin-bottom: 20px;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+            border-radius: 24px;
+            padding: 18px;
+            margin-bottom: 18px;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+            transition: 0.1s;
         }
 
         h2 {
-            font-size: 20px;
+            font-size: 18px;
             color: #0B2B3B;
             border-left: 4px solid #00A9A5;
             padding-left: 12px;
-            margin-bottom: 16px;
+            margin-bottom: 14px;
+            font-weight: 700;
         }
 
         h3 {
-            font-size: 16px;
+            font-size: 15px;
             color: #1F5068;
             margin: 12px 0 8px 0;
+            font-weight: 600;
         }
 
         label {
-            font-weight: bold;
+            font-weight: 600;
             color: #11555C;
             display: block;
             margin-bottom: 6px;
@@ -126,87 +150,99 @@
 
         textarea {
             width: 100%;
-            padding: 10px;
-            border-radius: 12px;
+            padding: 12px;
+            border-radius: 16px;
             border: 1px solid #cbd5e1;
-            font-family: Arial, sans-serif;
+            font-family: inherit;
             font-size: 14px;
             resize: vertical;
-            margin-bottom: 12px;
+            margin-bottom: 14px;
+            background: #ffffff;
+            transition: 0.15s;
+            line-height: 1.4;
         }
 
         textarea:focus {
             outline: none;
             border-color: #00A9A5;
+            box-shadow: 0 0 0 2px rgba(0, 169, 165, 0.2);
         }
 
         .badge {
             background: #EFF5F9;
             display: inline-block;
-            padding: 4px 12px;
-            border-radius: 30px;
-            font-size: 12px;
+            padding: 4px 14px;
+            border-radius: 40px;
+            font-size: 11px;
             color: #00767A;
             margin-bottom: 12px;
+            font-weight: 500;
         }
 
         .grid-2 {
             display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 16px;
+            grid-template-columns: 1fr;
+            gap: 14px;
         }
 
         .card-mini {
             background: #F9FCFE;
-            border-radius: 16px;
+            border-radius: 18px;
             padding: 12px;
             border: 1px solid #E2EDF2;
         }
 
         .vba-box {
             background: #1e2a3a;
-            border-radius: 16px;
-            padding: 20px;
+            border-radius: 20px;
+            padding: 18px;
             margin-top: 20px;
         }
 
         .vba-box h3 {
             color: #FFD966;
-            margin-bottom: 12px;
+            font-size: 16px;
+            margin-bottom: 10px;
         }
 
         .vba-code {
             background: #0d1b2a;
             color: #e0e0e0;
             font-family: 'Courier New', monospace;
-            font-size: 11px;
-            padding: 16px;
-            border-radius: 12px;
+            font-size: 10px;
+            padding: 14px;
+            border-radius: 14px;
             overflow-x: auto;
             white-space: pre-wrap;
-            max-height: 400px;
+            word-break: break-word;
+            max-height: 350px;
             overflow-y: auto;
         }
 
         .note {
-            font-size: 12px;
+            font-size: 11px;
             color: #aaa;
             margin-top: 10px;
         }
 
-        .save-note {
-            font-size: 11px;
-            color: #2c6e6b;
-            margin-left: auto;
-        }
-
-        @media (max-width: 600px) {
-            .grid-2 {
-                grid-template-columns: 1fr;
+        /* Для мобильных — убираем лишние отступы */
+        @media (max-width: 480px) {
+            body {
+                padding: 10px;
             }
 
             .slide {
-                padding: 15px;
+                padding: 14px;
+            }
+
+            button {
+                padding: 8px 12px;
+                font-size: 13px;
+                min-width: 80px;
+            }
+
+            .toolbar {
+                gap: 8px;
             }
         }
     </style>
@@ -214,186 +250,417 @@
 
 <body>
     <div class="container">
+        <!-- Прогресс-бар упрощённый -->
         <div class="progress-bar">
-            <span>📋 Заполнение проекта</span>
+            <span style="font-size: 13px; font-weight: 600;">📋 Заполнение</span>
             <div class="progress-track">
                 <div class="progress-fill" id="progressFill"></div>
             </div>
             <div class="progress-text" id="progressText">0%</div>
-            <div class="save-note">💾 Автосохранение</div>
+            <div class="save-note">💾 авто</div>
         </div>
 
         <div class="toolbar">
-            <button id="exportWordBtn">📄 Сохранить в Word</button>
-            <button id="exportPdfBtn">📑 Сохранить в PDF</button>
-            <button id="genVbaBtn" class="btn-green">⚡ Код для PowerPoint</button>
-            <button id="resetBtn" class="btn-red">🗑️ Сбросить всё</button>
+            <button id="exportWordBtn">📄 Word</button>
+            <button id="exportPdfBtn">📑 PDF</button>
+            <button id="genVbaBtn" class="btn-green">⚡ Код для PowerPoint ↓</button>
+            <button id="resetBtn" class="btn-red">🗑️ Сброс</button>
         </div>
 
         <div id="slides">
+            <!-- 1. ТИТУЛЬНЫЙ -->
             <div class="slide">
                 <div class="badge">Детский технопарк «КВАНТОРИУМ»</div>
-                <h2 style="font-size:24px;">«Проект под ключ»</h2>
-                <label>📌 Модуль / этап:</label>
-                <textarea id="module" rows="2" placeholder="Концепция / Промежутка / Открытая защита"></textarea>
-                <label>👥 Автор(ы):</label>
-                <textarea id="authors" rows="2" placeholder="ФИО авторов"></textarea>
+                <h2 style="font-size:20px;">📌 НАЗВАНИЕ ПРОЕКТА</h2>
+                <textarea id="projectName" rows="2" placeholder="Например: Вечно сухая лавочка"></textarea>
+                <label>📚 Название квантума (или нескольких):</label>
+                <textarea id="quantum" rows="2" placeholder="Промдизайн / Хайтек"></textarea>
+                <label>🔢 Номер группы:</label>
+                <textarea id="groupNumber" rows="1" placeholder="Группа 3"></textarea>
+            </div>
+
+            <!-- 2. НАД ПРОЕКТОМ РАБОТАЛИ (УЧАСТНИКИ 1-5) -->
+            <div class="slide">
+                <h2>👥 НАД ПРОЕКТОМ РАБОТАЛИ</h2>
+
+                <label>Участник 1 (ФИО, роль, квантум):</label>
+                <textarea id="member1" rows="2" placeholder="Анна Смирнова, инженер-конструктор, Промдизайн"></textarea>
+
+                <label>Участник 2:</label>
+                <textarea id="member2" rows="2" placeholder="Дмитрий Козлов, 3D-моделлер, Хайтек"></textarea>
+
+                <label>Участник 3:</label>
+                <textarea id="member3" rows="2" placeholder="Елена Морозова, дизайнер, Промдизайн"></textarea>
+
+                <label>Участник 4:</label>
+                <textarea id="member4" rows="2" placeholder="Сергей Иванов, программист, IT-квантум"></textarea>
+
+                <label>Участник 5:</label>
+                <textarea id="member5" rows="2" placeholder="Мария Петрова, аналитик, Промдизайн"></textarea>
+
                 <label>🧑‍🏫 Наставник:</label>
-                <textarea id="tutor" rows="2" placeholder="ФИО наставника"></textarea>
-                <label>📍 Город, год:</label>
-                <textarea id="city" rows="2" placeholder="г. Москва, 2025"></textarea>
+                <textarea id="tutor" rows="1" placeholder="Иван Петрович Кузнецов"></textarea>
+
+                <label>📞 Контакты команды (тел., email):</label>
+                <textarea id="contacts" rows="2" placeholder="8 988 888 88 88, lavochka@kvantorium.ru"></textarea>
             </div>
 
+            <!-- 3. ПРОБЛЕМА ПРОЕКТА -->
             <div class="slide">
-                <h2>📊 Актуальность проекта</h2>
-                <label>Ваше обоснование актуальности (проблема, статистика):</label>
-                <textarea id="actuality" rows="5"
-                    placeholder="По данным опроса, 53% жителей сталкиваются с проблемой..."></textarea>
+                <h2>⚠️ ПРОБЛЕМА ПРОЕКТА</h2>
+                <label>Краткое описание проблемы (что не так? + идеальное будущее):</label>
+                <textarea id="problem" rows="6"
+                    placeholder="После дождя лавочки мокрые 2–3 часа. Людям некуда присесть. Идеальное будущее: дешёвая, простая лавочка, не боящаяся дождя."></textarea>
+                <label>Дополнительно (опросы, статистика):</label>
+                <textarea id="problemExtra" rows="3"
+                    placeholder="78% жителей сталкивались с проблемой мокрых лавочек. 53% говорят, что это портит прогулку."></textarea>
             </div>
 
+            <!-- 4. АКТУАЛЬНОСТЬ -->
             <div class="slide">
-                <h2>🎯 Проблема → Цель → Задачи</h2>
-                <div class="grid-2">
-                    <div class="card-mini">
-                        <h3>Проблема</h3><textarea id="problem" rows="3"
-                            placeholder="Отсутствие недорогой и технологичной лавочки..."></textarea>
-                    </div>
-                    <div class="card-mini">
-                        <h3>Цель (существительное)</h3><textarea id="goal" rows="3"
-                            placeholder="Создание прототипа лавочки с механизмом..."></textarea>
-                    </div>
-                </div>
-                <h3>📌 Задачи (через глагол)</h3>
-                <textarea id="tasks" rows="5"
-                    placeholder="1. Создать 3D-макет...&#10;2. Подготовить ресурсы...&#10;3. Собрать прототип..."></textarea>
+                <h2>📊 АКТУАЛЬНОСТЬ ПРОЕКТА</h2>
+                <textarea id="actuality" rows="6"
+                    placeholder="По данным опроса, 78% жителей не могут сесть на мокрую лавочку. Быстросохнущие покрытия дороги, зарубежные аналоги сложны. Проект решает реальную городскую проблему доступным способом."></textarea>
             </div>
 
+            <!-- 5. ЦЕЛЬ ПО SMART -->
             <div class="slide">
-                <h2>📄 Краткое описание проекта</h2>
-                <textarea id="shortDesc" rows="4" placeholder="Мы разрабатываем 'вечно сухую' лавочку..."></textarea>
+                <h2>🎯 ЦЕЛЬ ПРОЕКТА (SMART)</h2>
+                <label>Specific (конкретная):</label>
+                <textarea id="smartSpecific" rows="2"
+                    placeholder="Создать работающий прототип лавочки с поворотным механизмом"></textarea>
+                <label>Measurable (измеримая):</label>
+                <textarea id="smartMeasurable" rows="2"
+                    placeholder="Нагрузка 100 кг, время переворота 5 секунд"></textarea>
+                <label>Achievable (достижимая):</label>
+                <textarea id="smartAchievable" rows="2"
+                    placeholder="Материалы из мастерской, есть навыки сборки"></textarea>
+                <label>Relevant (важная):</label>
+                <textarea id="smartRelevant" rows="2" placeholder="Повышает комфорт горожан, улучшает среду"></textarea>
+                <label>Time bound (срок):</label>
+                <textarea id="smartTime" rows="2" placeholder="До 31 декабря 2025"></textarea>
+                <label>📌 Итоговая цель:</label>
+                <textarea id="goal" rows="3"
+                    placeholder="Создание работающего прототипа лавочки с механизмом быстрой смены покрытия до 31.12.2025"></textarea>
             </div>
 
+            <!-- 6. ЗАДАЧИ -->
             <div class="slide">
-                <h2>📅 Этапы выполнения проекта</h2>
-                <label>План реализации (этап, сроки, результат):</label>
-                <textarea id="timeline" rows="6"
-                    placeholder="1. Разработка концепции — ноябрь 2024&#10;2. Создание 3D-модели — январь 2025"></textarea>
+                <h2>📝 ЗАДАЧИ ПРОЕКТА (3–5)</h2>
+                <textarea id="tasks" rows="8"
+                    placeholder="1. Изучить аналоги&#10;2. Создать 3D-модель&#10;3. Подготовить материалы&#10;4. Собрать прототип&#10;5. Провести тестирование"></textarea>
             </div>
 
+            <!-- 7. ЦЕЛЕВАЯ АУДИТОРИЯ -->
             <div class="slide">
-                <h2>🔍 Подготовительный этап</h2>
-                <textarea id="prepSteps" rows="4" placeholder="• Определение темы&#10;• Поиск аналогов"></textarea>
-                <label>Вывод по этапу:</label>
-                <textarea id="prepConclusion" rows="2" placeholder="Концепция сформирована"></textarea>
+                <h2>👥 ЦЕЛЕВАЯ АУДИТОРИЯ</h2>
+                <textarea id="targetAudience" rows="4"
+                    placeholder="Жители и гости города всех возрастов. Родители с детьми, пожилые люди, посетители парков. Заказчики: администрация парков, УК."></textarea>
             </div>
 
+            <!-- 8. КАЛЕНДАРНЫЙ ПЛАН -->
             <div class="slide">
-                <h2>🛠️ Практический этап</h2>
-                <textarea id="practicalSteps" rows="4"
-                    placeholder="• Создание прототипа&#10;• Сборка модели"></textarea>
-                <label>Вывод по этапу:</label>
-                <textarea id="practicalConclusion" rows="2" placeholder="Прототип создан"></textarea>
+                <h2>📅 КАЛЕНДАРНЫЙ ПЛАН</h2>
+                <textarea id="timeline" rows="10"
+                    placeholder="1. Поиск аналогов — 1–10.11.2025&#10;2. Эскизы и чертежи — 10–20.11.2025&#10;3. Закупка материалов — 20–30.11.2025&#10;4. 3D-модель — 1–15.12.2025&#10;5. Сборка прототипа — 16–31.12.2025&#10;6. Тестирование — 10–25.01.2026&#10;7. Подготовка к защите — 26.01–10.02.2026"></textarea>
             </div>
 
+            <!-- 9. НЕОБХОДИМЫЕ РЕСУРСЫ -->
             <div class="slide">
-                <h2>📊 Аналитический этап</h2>
-                <textarea id="analyticsSteps" rows="4"
-                    placeholder="• Тестирование&#10;• Анализ эффективности"></textarea>
-                <label>Вывод по этапу:</label>
-                <textarea id="analyticsConclusion" rows="2" placeholder="Эффективность 87%"></textarea>
+                <h2>🔧 РЕСУРСЫ ПРОЕКТА</h2>
+                <textarea id="resources" rows="6"
+                    placeholder="Материалы: доски, петли, пропитка (1500 руб.)&#10;Оборудование: лобзик, шуруповёрт&#10;ПО: SketchUp&#10;Знания: конструирование, работа с деревом"></textarea>
             </div>
 
+            <!-- 10. СТАДИЯ ПРОЕКТА -->
             <div class="slide">
-                <h2>🔚 Заключение</h2>
-                <textarea id="conclusion" rows="5" placeholder="✓ Цель достигнута&#10;✓ Задачи выполнены"></textarea>
+                <h2>⚙️ ПРОЕКТ НАХОДИТСЯ НА СТАДИИ</h2>
+                <label>Идея / макет / прототип / готовое изделие. Подробное описание:</label>
+                <textarea id="stage" rows="6"
+                    placeholder="Проект на стадии готового прототипа. Собран действующий макет масштаба 1:4, механизм поворота работает. Проведены испытания."></textarea>
             </div>
 
+            <!-- 11. АНАЛИЗ ПРОЕКТА -->
             <div class="slide">
-                <h2>🚀 Предполагаемые результаты</h2>
-                <textarea id="results" rows="4" placeholder="• Готовый прототип&#10;• Участие в конкурсах"></textarea>
+                <h2>📊 АНАЛИЗ ПРОЕКТА</h2>
+                <textarea id="analysis" rows="6"
+                    placeholder="Достоинства: низкая цена, простота, без электричества.&#10;Недостатки: ручной поворот.&#10;Сравнение: аналоги от 50 000 руб., наш — 1500 руб."></textarea>
             </div>
 
+            <!-- 12. ПЕРСПЕКТИВЫ РЕАЛИЗАЦИИ -->
             <div class="slide">
-                <div class="badge">КВАНТОРИУМ</div>
-                <label>🏷️ Хэштег:</label>
-                <textarea id="hashtag" rows="1" placeholder="#ОТКРЫВАЙСЯ_И_ОТКРЫВАЙ"></textarea>
-                <label>💬 Цитата:</label>
-                <textarea id="quote" rows="2" placeholder="«Секрет успеха в том, чтобы начать» – Марк Твен"></textarea>
-                <p style="margin-top:12px; text-align:center;">Открытый проектный АКАТОН</p>
+                <h2>🚀 ПЕРСПЕКТИВЫ РЕАЛИЗАЦИИ</h2>
+                <textarea id="perspectives" rows="5"
+                    placeholder="1. Улучшить фиксатор.&#10;2. Участие в конкурсе «Умный парк».&#10;3. Переговоры с администрацией парка.&#10;4. Создать инструкцию для тиражирования."></textarea>
+            </div>
+
+            <!-- 13. ОБЩИЙ ВЫВОД ПО ПРОЕКТУ -->
+            <div class="slide">
+                <h2>💡 ОБЩИЙ ВЫВОД</h2>
+                <textarea id="conclusion" rows="8"
+                    placeholder="Цель достигнута: прототип создан. Задачи выполнены. Проект актуален: проблема мокрых лавочек реальна. Мы научились работать с деревом, 3D-моделированию и планированию. Проект можно масштабировать."></textarea>
+            </div>
+
+            <!-- 14. ДОПОЛНИТЕЛЬНО (скиллы, смета, награды) -->
+            <div class="slide">
+                <h2>✨ ДОПОЛНИТЕЛЬНО</h2>
+                <textarea id="extra" rows="6"
+                    placeholder="Скиллы: работа с деревом, 3D-моделирование, публичное выступление.&#10;Смета: 1500 рублей.&#10;Экспертная оценка: проект рекомендован к внедрению."></textarea>
+            </div>
+
+            <!-- ФИНАЛЬНЫЙ СЛАЙД -->
+            <div class="slide">
+                <div class="badge">Спасибо за внимание!</div>
+                <label>📢 Финальное слово (пожелание, резюме):</label>
+                <textarea id="finalMessage" rows="3"
+                    placeholder="Спасибо за внимание! Мы готовы отвечать на вопросы."></textarea>
             </div>
         </div>
+
         <div id="vbaOutput"></div>
     </div>
 
     <script>
         (function () {
-            function getAllFields() { return document.querySelectorAll('#slides textarea'); }
-            function updateProgress() {
-                let all = getAllFields(), total = all.length, filled = 0;
-                for (let i = 0; i < all.length; i++) if (all[i].value.trim().length > 0) filled++;
-                let percent = total === 0 ? 0 : Math.floor((filled / total) * 100);
-                let fill = document.getElementById('progressFill'), text = document.getElementById('progressText');
-                if (fill) fill.style.width = percent + '%';
-                if (text) text.innerText = percent + '%';
-                let data = {};
-                for (let i = 0; i < all.length; i++) data[all[i].id] = all[i].value;
-                localStorage.setItem('projectFullData', JSON.stringify(data));
+            // Все текстовые поля
+            function getAllFields() {
+                return document.querySelectorAll('#slides textarea');
             }
+
+            // Прогресс + сохранение
+            function updateProgress() {
+                let all = getAllFields();
+                let total = all.length;
+                let filled = 0;
+                for (let i = 0; i < all.length; i++) {
+                    if (all[i].value.trim().length > 0) filled++;
+                }
+                let percent = total === 0 ? 0 : Math.floor((filled / total) * 100);
+                let fillEl = document.getElementById('progressFill');
+                let textEl = document.getElementById('progressText');
+                if (fillEl) fillEl.style.width = percent + '%';
+                if (textEl) textEl.innerText = percent + '%';
+
+                // localStorage
+                let data = {};
+                for (let i = 0; i < all.length; i++) {
+                    data[all[i].id] = all[i].value;
+                }
+                localStorage.setItem('projectMobileData', JSON.stringify(data));
+            }
+
             function loadData() {
-                let saved = localStorage.getItem('projectFullData');
+                let saved = localStorage.getItem('projectMobileData');
                 if (!saved) return;
                 try {
                     let data = JSON.parse(saved);
-                    for (let id in data) { let el = document.getElementById(id); if (el) el.value = data[id]; }
+                    for (let id in data) {
+                        let el = document.getElementById(id);
+                        if (el) el.value = data[id];
+                    }
                 } catch (e) { }
                 updateProgress();
             }
+
             function bindEvents() {
                 let all = getAllFields();
-                for (let i = 0; i < all.length; i++) { all[i].addEventListener('input', updateProgress); all[i].addEventListener('change', updateProgress); }
+                for (let i = 0; i < all.length; i++) {
+                    all[i].addEventListener('input', updateProgress);
+                    all[i].addEventListener('change', updateProgress);
+                }
             }
-            function resetAll() { if (confirm('Удалить все данные?')) { localStorage.removeItem('projectFullData'); location.reload(); } }
+
+            function resetAll() {
+                if (confirm('Удалить все данные проекта?')) {
+                    localStorage.removeItem('projectMobileData');
+                    location.reload();
+                }
+            }
+
+            // Экспорт Word
             function exportWord() {
                 let content = document.getElementById('slides').cloneNode(true);
-                let html = '<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Проект</title><style>body{font-family:Arial;padding:20px;}.slide{border:1px solid #ccc;padding:20px;margin-bottom:20px;border-radius:16px;}textarea{width:100%;}.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:16px;}</style></head><body>' + content.innerHTML + '</body></html>';
+                let html = '<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Проект_Кванториум</title><style>body{font-family:Arial;padding:20px;}.slide{border:1px solid #ccc;padding:20px;margin-bottom:20px;border-radius:16px;}textarea{width:100%;}</style></head><body>' + content.innerHTML + '</body></html>';
                 let blob = new Blob([html], { type: 'application/msword' });
                 let link = document.createElement('a');
                 link.href = URL.createObjectURL(blob);
-                link.download = 'kvantorium_project.doc';
+                link.download = 'kvantorium_project_mobile.doc';
                 link.click();
                 URL.revokeObjectURL(link.href);
             }
+
+            // Экспорт PDF (печать)
             function exportPdf() {
                 let style = document.createElement('style');
                 style.innerHTML = '@media print { .toolbar, .progress-bar, #vbaOutput, button { display: none; } .slide { break-inside: avoid; } }';
                 document.head.appendChild(style);
                 window.print();
-                setTimeout(function () { style.remove(); }, 500);
+                setTimeout(() => style.remove(), 600);
             }
-            function escapeVBA(str) { if (!str) return ''; return str.replace(/"/g, '""'); }
+
+            // VBA экранирование
+            function escapeVBA(str) {
+                if (!str) return '';
+                return str.replace(/"/g, '""');
+            }
+
+            // Генерация VBA для PowerPoint (с учётом участников 1-5)
             function generateVBA() {
-                let module = document.getElementById('module')?.value || '', authors = document.getElementById('authors')?.value || '', tutor = document.getElementById('tutor')?.value || '', city = document.getElementById('city')?.value || '';
-                let actuality = document.getElementById('actuality')?.value || '', problem = document.getElementById('problem')?.value || '', goal = document.getElementById('goal')?.value || '', tasks = document.getElementById('tasks')?.value || '';
-                let shortDesc = document.getElementById('shortDesc')?.value || '', timeline = document.getElementById('timeline')?.value || '';
-                let prepSteps = document.getElementById('prepSteps')?.value || '', prepConclusion = document.getElementById('prepConclusion')?.value || '';
-                let practicalSteps = document.getElementById('practicalSteps')?.value || '', practicalConclusion = document.getElementById('practicalConclusion')?.value || '';
-                let analyticsSteps = document.getElementById('analyticsSteps')?.value || '', analyticsConclusion = document.getElementById('analyticsConclusion')?.value || '';
-                let conclusion = document.getElementById('conclusion')?.value || '', results = document.getElementById('results')?.value || '', hashtag = document.getElementById('hashtag')?.value || '', quote = document.getElementById('quote')?.value || '';
-                return 'Sub CreatePresentation()\n    Dim pptApp As Object, pptPres As Object, pptSlide As Object, i As Integer\n    On Error Resume Next\n    Set pptApp = GetObject(, "PowerPoint.Application")\n    If pptApp Is Nothing Then Set pptApp = CreateObject("PowerPoint.Application")\n    On Error GoTo 0\n    pptApp.Visible = True\n    Set pptPres = pptApp.Presentations.Add\n    i = 1\n    Set pptSlide = pptPres.Slides.Add(i, 1)\n    pptSlide.Shapes(1).TextFrame.TextRange.Text = "«ПОД КЛЮЧ»"\n    pptSlide.Shapes(2).TextFrame.TextRange.Text = "Модуль: ' + escapeVBA(module) + '\nАвторы: ' + escapeVBA(authors) + '\nНаставник: ' + escapeVBA(tutor) + '\n' + escapeVBA(city) + '"\n    i = i + 1\n    Set pptSlide = pptPres.Slides.Add(i, 2)\n    pptSlide.Shapes(1).TextFrame.TextRange.Text = "Актуальность"\n    pptSlide.Shapes(2).TextFrame.TextRange.Text = "' + escapeVBA(actuality) + '"\n    i = i + 1\n    Set pptSlide = pptPres.Slides.Add(i, 2)\n    pptSlide.Shapes(1).TextFrame.TextRange.Text = "Проблема → Цель → Задачи"\n    pptSlide.Shapes(2).TextFrame.TextRange.Text = "ПРОБЛЕМА:\n' + escapeVBA(problem) + '\n\nЦЕЛЬ:\n' + escapeVBA(goal) + '\n\nЗАДАЧИ:\n' + escapeVBA(tasks) + '"\n    i = i + 1\n    Set pptSlide = pptPres.Slides.Add(i, 2)\n    pptSlide.Shapes(1).TextFrame.TextRange.Text = "Краткое описание"\n    pptSlide.Shapes(2).TextFrame.TextRange.Text = "' + escapeVBA(shortDesc) + '"\n    i = i + 1\n    Set pptSlide = pptPres.Slides.Add(i, 2)\n    pptSlide.Shapes(1).TextFrame.TextRange.Text = "Этапы проекта"\n    pptSlide.Shapes(2).TextFrame.TextRange.Text = "' + escapeVBA(timeline) + '"\n    i = i + 1\n    Set pptSlide = pptPres.Slides.Add(i, 2)\n    pptSlide.Shapes(1).TextFrame.TextRange.Text = "Подготовительный этап"\n    pptSlide.Shapes(2).TextFrame.TextRange.Text = "' + escapeVBA(prepSteps) + '\nВЫВОД: ' + escapeVBA(prepConclusion) + '"\n    i = i + 1\n    Set pptSlide = pptPres.Slides.Add(i, 2)\n    pptSlide.Shapes(1).TextFrame.TextRange.Text = "Практический этап"\n    pptSlide.Shapes(2).TextFrame.TextRange.Text = "' + escapeVBA(practicalSteps) + '\nВЫВОД: ' + escapeVBA(practicalConclusion) + '"\n    i = i + 1\n    Set pptSlide = pptPres.Slides.Add(i, 2)\n    pptSlide.Shapes(1).TextFrame.TextRange.Text = "Аналитический этап"\n    pptSlide.Shapes(2).TextFrame.TextRange.Text = "' + escapeVBA(analyticsSteps) + '\nВЫВОД: ' + escapeVBA(analyticsConclusion) + '"\n    i = i + 1\n    Set pptSlide = pptPres.Slides.Add(i, 2)\n    pptSlide.Shapes(1).TextFrame.TextRange.Text = "Заключение"\n    pptSlide.Shapes(2).TextFrame.TextRange.Text = "' + escapeVBA(conclusion) + '"\n    i = i + 1\n    Set pptSlide = pptPres.Slides.Add(i, 2)\n    pptSlide.Shapes(1).TextFrame.TextRange.Text = "Результаты"\n    pptSlide.Shapes(2).TextFrame.TextRange.Text = "' + escapeVBA(results) + '"\n    i = i + 1\n    Set pptSlide = pptPres.Slides.Add(i, 2)\n    pptSlide.Shapes(1).TextFrame.TextRange.Text = "КВАНТОРИУМ"\n    pptSlide.Shapes(2).TextFrame.TextRange.Text = "' + escapeVBA(hashtag) + '\n' + escapeVBA(quote) + '\nОткрытый проектный АКАТОН"\n    MsgBox "Создано слайдов: " & i, vbInformation, "Готово!"\nEnd Sub';
+                let projectName = document.getElementById('projectName')?.value || '';
+                let quantum = document.getElementById('quantum')?.value || '';
+                let group = document.getElementById('groupNumber')?.value || '';
+                let member1 = document.getElementById('member1')?.value || '';
+                let member2 = document.getElementById('member2')?.value || '';
+                let member3 = document.getElementById('member3')?.value || '';
+                let member4 = document.getElementById('member4')?.value || '';
+                let member5 = document.getElementById('member5')?.value || '';
+                let tutor = document.getElementById('tutor')?.value || '';
+                let contacts = document.getElementById('contacts')?.value || '';
+                let problem = document.getElementById('problem')?.value || '';
+                let actuality = document.getElementById('actuality')?.value || '';
+                let goal = document.getElementById('goal')?.value || '';
+                let tasks = document.getElementById('tasks')?.value || '';
+                let target = document.getElementById('targetAudience')?.value || '';
+                let timeline = document.getElementById('timeline')?.value || '';
+                let resources = document.getElementById('resources')?.value || '';
+                let stage = document.getElementById('stage')?.value || '';
+                let analysis = document.getElementById('analysis')?.value || '';
+                let perspectives = document.getElementById('perspectives')?.value || '';
+                let conclusion = document.getElementById('conclusion')?.value || '';
+                let finalMsg = document.getElementById('finalMessage')?.value || 'Спасибо за внимание!';
+
+                let membersText = '';
+                if (member1) membersText += member1 + '\n\n';
+                if (member2) membersText += member2 + '\n\n';
+                if (member3) membersText += member3 + '\n\n';
+                if (member4) membersText += member4 + '\n\n';
+                if (member5) membersText += member5 + '\n\n';
+                membersText = membersText.trim();
+
+                return `Sub CreateMobilePresentation()
+    Dim pptApp As Object, pptPres As Object, pptSlide As Object, i As Integer
+    On Error Resume Next
+    Set pptApp = GetObject(, "PowerPoint.Application")
+    If pptApp Is Nothing Then Set pptApp = CreateObject("PowerPoint.Application")
+    On Error GoTo 0
+    pptApp.Visible = True
+    Set pptPres = pptApp.Presentations.Add
+    i = 1
+    
+    ' Титул
+    Set pptSlide = pptPres.Slides.Add(i, 1)
+    pptSlide.Shapes(1).TextFrame.TextRange.Text = "` + escapeVBA(projectName) + `"
+    pptSlide.Shapes(2).TextFrame.TextRange.Text = "Квантум: ` + escapeVBA(quantum) + `\nГруппа: ` + escapeVBA(group) + `"
+    i = i + 1
+    
+    ' Команда
+    Set pptSlide = pptPres.Slides.Add(i, 2)
+    pptSlide.Shapes(1).TextFrame.TextRange.Text = "Над проектом работали"
+    pptSlide.Shapes(2).TextFrame.TextRange.Text = "` + escapeVBA(membersText) + `\n\nНаставник: ` + escapeVBA(tutor) + `\n\nКонтакты: ` + escapeVBA(contacts) + `"
+    i = i + 1
+    
+    ' Проблема
+    Set pptSlide = pptPres.Slides.Add(i, 2)
+    pptSlide.Shapes(1).TextFrame.TextRange.Text = "Проблема проекта"
+    pptSlide.Shapes(2).TextFrame.TextRange.Text = "` + escapeVBA(problem) + `"
+    i = i + 1
+    
+    ' Актуальность
+    Set pptSlide = pptPres.Slides.Add(i, 2)
+    pptSlide.Shapes(1).TextFrame.TextRange.Text = "Актуальность"
+    pptSlide.Shapes(2).TextFrame.TextRange.Text = "` + escapeVBA(actuality) + `"
+    i = i + 1
+    
+    ' Цель
+    Set pptSlide = pptPres.Slides.Add(i, 2)
+    pptSlide.Shapes(1).TextFrame.TextRange.Text = "Цель (SMART)"
+    pptSlide.Shapes(2).TextFrame.TextRange.Text = "` + escapeVBA(goal) + `"
+    i = i + 1
+    
+    ' Задачи
+    Set pptSlide = pptPres.Slides.Add(i, 2)
+    pptSlide.Shapes(1).TextFrame.TextRange.Text = "Задачи проекта"
+    pptSlide.Shapes(2).TextFrame.TextRange.Text = "` + escapeVBA(tasks) + `"
+    i = i + 1
+    
+    ' Целевая аудитория
+    Set pptSlide = pptPres.Slides.Add(i, 2)
+    pptSlide.Shapes(1).TextFrame.TextRange.Text = "Целевая аудитория"
+    pptSlide.Shapes(2).TextFrame.TextRange.Text = "` + escapeVBA(target) + `"
+    i = i + 1
+    
+    ' Календарный план
+    Set pptSlide = pptPres.Slides.Add(i, 2)
+    pptSlide.Shapes(1).TextFrame.TextRange.Text = "Календарный план"
+    pptSlide.Shapes(2).TextFrame.TextRange.Text = "` + escapeVBA(timeline) + `"
+    i = i + 1
+    
+    ' Ресурсы
+    Set pptSlide = pptPres.Slides.Add(i, 2)
+    pptSlide.Shapes(1).TextFrame.TextRange.Text = "Ресурсы"
+    pptSlide.Shapes(2).TextFrame.TextRange.Text = "` + escapeVBA(resources) + `"
+    i = i + 1
+    
+    ' Стадия
+    Set pptSlide = pptPres.Slides.Add(i, 2)
+    pptSlide.Shapes(1).TextFrame.TextRange.Text = "Стадия проекта"
+    pptSlide.Shapes(2).TextFrame.TextRange.Text = "` + escapeVBA(stage) + `"
+    i = i + 1
+    
+    ' Анализ
+    Set pptSlide = pptPres.Slides.Add(i, 2)
+    pptSlide.Shapes(1).TextFrame.TextRange.Text = "Анализ проекта"
+    pptSlide.Shapes(2).TextFrame.TextRange.Text = "` + escapeVBA(analysis) + `"
+    i = i + 1
+    
+    ' Перспективы
+    Set pptSlide = pptPres.Slides.Add(i, 2)
+    pptSlide.Shapes(1).TextFrame.TextRange.Text = "Перспективы"
+    pptSlide.Shapes(2).TextFrame.TextRange.Text = "` + escapeVBA(perspectives) + `"
+    i = i + 1
+    
+    ' Вывод
+    Set pptSlide = pptPres.Slides.Add(i, 2)
+    pptSlide.Shapes(1).TextFrame.TextRange.Text = "Общий вывод"
+    pptSlide.Shapes(2).TextFrame.TextRange.Text = "` + escapeVBA(conclusion) + `"
+    i = i + 1
+    
+    ' Финальный слайд (простая благодарность)
+    Set pptSlide = pptPres.Slides.Add(i, 2)
+    pptSlide.Shapes(1).TextFrame.TextRange.Text = "Завершение"
+    pptSlide.Shapes(2).TextFrame.TextRange.Text = "` + escapeVBA(finalMsg) + `"
+    
+    MsgBox "Создано слайдов: " & i, vbInformation, "Готово!"
+End Sub`;
             }
+
             function showVBA() {
                 let code = generateVBA();
                 let output = document.getElementById('vbaOutput');
-                output.innerHTML = '<div class="vba-box"><h3>📋 Код для PowerPoint</h3><div class="vba-code">' + code.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/\n/g, '<br>') + '</div><button id="copyVbaBtn" style="margin-top:12px; background:#00A9A5; cursor:pointer;">📋 Скопировать</button><div class="note">📌 PowerPoint → Alt+F11 → Вставка → Модуль → вставьте код → F5</div></div>';
+                output.innerHTML = '<div class="vba-box" id="vbaScrollTarget"><h3>📋 Код для PowerPoint (скопируйте)</h3><div class="vba-code">' + code.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/\n/g, '<br>') + '</div><button id="copyVbaBtn" style="margin-top:12px; background:#00A9A5; cursor:pointer; width:auto; padding:8px 16px;">📋 Скопировать</button><div class="note">📌 PowerPoint → Alt+F11 → Вставка → Модуль → вставьте код → F5</div></div>';
                 let copyBtn = document.getElementById('copyVbaBtn');
-                if (copyBtn) copyBtn.onclick = function () { navigator.clipboard.writeText(code).then(() => alert('Код скопирован!')); };
+                if (copyBtn) {
+                    copyBtn.onclick = function () {
+                        navigator.clipboard.writeText(code).then(() => alert('Код скопирован!'));
+                    };
+                }
+
+                // --- АВТОМАТИЧЕСКАЯ ПРОКРУТКА ВНИЗ К СГЕНЕРИРОВАННОМУ КОДУ ---
+                const targetElement = document.getElementById('vbaScrollTarget');
+                if (targetElement) {
+                    targetElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
             }
-            window.addEventListener('DOMContentLoaded', function () {
-                loadData(); bindEvents(); updateProgress();
-                document.getElementById('exportWordBtn').onclick = exportWord;
-                document.getElementById('exportPdfBtn').onclick = exportPdf;
-                document.getElementById('genVbaBtn').onclick = showVBA;
-                document.getElementById('resetBtn').onclick = resetAll;
+
+            // Запуск
+            window.addEventListener('DOMContentLoaded', () => {
+                loadData();
+                bindEvents();
+                updateProgress();
+                document.getElementById('exportWordBtn')?.addEventListener('click', exportWord);
+                document.getElementById('exportPdfBtn')?.addEventListener('click', exportPdf);
+                document.getElementById('genVbaBtn')?.addEventListener('click', showVBA);
+                document.getElementById('resetBtn')?.addEventListener('click', resetAll);
             });
         })();
     </script>
